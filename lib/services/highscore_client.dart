@@ -79,14 +79,6 @@ class RunSnapshot {
     balance: balance,
     owned: owned,
   );
-
-  Map<String, dynamic> toParams() => {
-    'p_seq': seq,
-    'p_elapsed_days': elapsedDays,
-    'p_total_earned': totalEarned,
-    'p_balance': balance,
-    'p_owned': owned,
-  };
 }
 
 class RunState {

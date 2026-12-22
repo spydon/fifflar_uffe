@@ -80,6 +80,15 @@ flutter run -d chrome \
   --dart-define=SUPABASE_PUBLISHABLE_KEY=<publishable key from supabase status>
 ```
 
+The game calls the database functions through the typed methods generated
+into `lib/supabase_schema.g.dart`. Regenerate it from the running local stack
+after every migration, and after upgrading `supabase_typegen` or the Supabase
+CLI:
+
+```sh
+supabase gen types --lang dart --schema public > lib/supabase_schema.g.dart
+```
+
 ## Contributing
 
 Contributions and suggestions are happily received! Open an issue with

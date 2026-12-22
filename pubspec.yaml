@@ -26,7 +26,7 @@ dependencies:
   gal: ^2.3.3
   share_plus: ^13.3.0
   shared_preferences: ^2.5.0
-  supabase_flutter: ^3.0.0-dev.4
+  supabase_flutter: ^3.0.0-dev.22
   url_launcher: ^6.3.0
   web: ^1.1.1
 
@@ -44,6 +44,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   melos: ^8.6.0
+  supabase_typegen: ^0.11.0
 
 dependency_overrides:
   flame:
