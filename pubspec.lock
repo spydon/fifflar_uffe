@@ -141,10 +141,10 @@ packages:
     dependency: transitive
     description:
       name: clock
-      sha256: fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b
+      sha256: e51d50bca3217c9a9fa2b41a30e4a38971133f5f9ec7a3d57bae095007f1d28e
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.2"
+    version: "1.1.3"
   code_assets:
     dependency: transitive
     description:
@@ -209,6 +209,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.4.1"
+  dart_style:
+    dependency: transitive
+    description:
+      name: dart_style
+      sha256: a0e4f65339b31eb6a9e6a12e14b4682a48d46fbc54a82f4a702396fbdbac63a7
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.14"
   fake_async:
     dependency: transitive
     description:
@@ -375,10 +383,10 @@ packages:
     dependency: transitive
     description:
       name: iceberg
-      sha256: c4c6d11a37e32e90136d8cfc6a0a5fdf5e7256877f922656c07b6ba94c566a4e
+      sha256: c549253c8b5c9c833beb2b2054d511522ffa4cfc13bb02874337815814ce88cb
       url: "https://pub.dev"
     source: hosted
-    version: "0.1.2"
+    version: "0.6.2"
   io:
     dependency: transitive
     description:
@@ -451,6 +459,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
+  listen:
+    dependency: transitive
+    description:
+      name: listen
+      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   logging:
     dependency: transitive
     description:
@@ -487,10 +503,10 @@ packages:
     dependency: transitive
     description:
       name: meta
-      sha256: c82594181e3312f3d0695fc95aaaf7758d75b8d4ae2bbecf223b9fd5109a059d
+      sha256: "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
       url: "https://pub.dev"
     source: hosted
-    version: "1.18.3"
+    version: "1.19.0"
   mime:
     dependency: transitive
     description:
@@ -647,10 +663,10 @@ packages:
     dependency: transitive
     description:
       name: postgrest
-      sha256: "2dd85d32b0c2b244f88fb948e58200c1c894b29a2d3715acbaa640a17f34ca80"
+      sha256: "98ce3730cfa1977921e4b133b05cfa47b70963b1485cef56bc3373f4bd32a36d"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.22"
   process:
     dependency: transitive
     description:
@@ -836,10 +852,10 @@ packages:
     dependency: transitive
     description:
       name: stack_trace
-      sha256: "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1"
+      sha256: "277654b3034d17ac6f9f1cb5595db011b1d5d41e8806866db28e0abaa101c490"
       url: "https://pub.dev"
     source: hosted
-    version: "1.12.1"
+    version: "1.12.2"
   stream_channel:
     dependency: transitive
     description:
@@ -860,58 +876,66 @@ packages:
     dependency: transitive
     description:
       name: supabase
-      sha256: f733a6a16818e956243bd368799e7fa7a85f51794d54a11d59bc9f0ae5e0012b
+      sha256: "9eae52fdde4dcfbdecc442bd32bbacb288b5d9bf7b9cdcd01e1906ebdadfae94"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.22"
   supabase_auth:
     dependency: transitive
     description:
       name: supabase_auth
-      sha256: e8b9b507006ae0974cd46d056a5ce98eb5a7f53c25ef93a3865068bccfc049a7
+      sha256: "167c6cf4a2ded7509d044730a2b2095c0c29471a74b7e7fc41bf9363f975333e"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.19"
   supabase_common:
     dependency: transitive
     description:
       name: supabase_common
-      sha256: "4d183c86a3cf4f350180950d4ccd348d13ba874addf5ab06d684aa233b28f7c9"
+      sha256: b9d64634db6394462d0190ad3dc59ac502ae43fba2445d04e283238560519c2d
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.3"
+    version: "3.0.0-dev.15"
   supabase_flutter:
     dependency: "direct main"
     description:
       name: supabase_flutter
-      sha256: "1953d5454a1a4b08461c0985228f4b009eae2e4454fdd5a89ab09927a0575a76"
+      sha256: "2040104801d508247eaef1deb73413816fcb1382fcaac49ada77d6ae4e64077f"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.22"
   supabase_functions:
     dependency: transitive
     description:
       name: supabase_functions
-      sha256: "27d3c1097151dff44fe13ec466e45486c60b569812915bed880a84ce5dd16f86"
+      sha256: "859c11e3e3c8af11d85a5a2c96dc9ef641c873cf7062a5efefb6e51fdf657142"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.17"
   supabase_realtime:
     dependency: transitive
     description:
       name: supabase_realtime
-      sha256: "96cfb3717120cd1890d09b98e96de894e815cbdb29467b321109842e6312f7f0"
+      sha256: "766e0f842a6c7af965b9b31206584a87f4a498b89127e33648dc98bf628a1b31"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.20"
   supabase_storage:
     dependency: transitive
     description:
       name: supabase_storage
-      sha256: "1d31f25b1fc548d232f74695fd3b713c060e84c835824f613f1bf3a36bf6a1f0"
+      sha256: "54a3b268b8baca81a710ff2992e02182f1fa6e16c700ba01d6ffa9e21852d07a"
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.4"
+    version: "3.0.0-dev.19"
+  supabase_typegen:
+    dependency: "direct dev"
+    description:
+      name: supabase_typegen
+      sha256: f453b5b1d3e34f6522db157b5699bdc00f0690d0c3e6489ca0699c3647e51c66
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.11.0"
   term_glyph:
     dependency: transitive
     description:
@@ -924,26 +948,26 @@ packages:
     dependency: transitive
     description:
       name: test
-      sha256: ca578dc12bb8b2f40b67b7d3bd2fac4f31c01a6ff7130a14e2597b919934507f
+      sha256: de5d145b0afff7921e5e788a880f52d7e5f3ae24068a202f6fd3b58e4ba26323
       url: "https://pub.dev"
     source: hosted
-    version: "1.31.1"
+    version: "1.32.0"
   test_api:
     dependency: transitive
     description:
       name: test_api
-      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.12"
+    version: "0.7.14"
   test_core:
     dependency: transitive
     description:
       name: test_core
-      sha256: d2e98ec12998368dc59ddd47ab709f2cd55acd6b66dc7db764455a44082f4bc5
+      sha256: "80f3fb49087454e07e7e07c67578cfdd156c8c3a5227d8b3f47c7b2d019c2e93"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.18"
+    version: "0.6.20"
   typed_data:
     dependency: transitive
     description:
@@ -1028,10 +1052,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: f36f9f3be64c6198714492bb455c11056e33e2f85d9a0b676a48301e44fdcf47
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.2"
+    version: "2.4.4"
   vm_service:
     dependency: transitive
     description:
@@ -1124,10 +1148,10 @@ packages:
     dependency: transitive
     description:
       name: yet_another_json_isolate
-      sha256: "5f3812a1b0950408f199e62101db86fe852db08122b4eba4739569fb09c9d7e6"
+      sha256: f54b9e648b7c7d46af215beab2e9f319c56103ecfa7e16a54c9bc6ad365ab76b
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0-dev.2"
+    version: "3.0.0-dev.4"
 sdks:
   dart: ">=3.13.0 <4.0.0"
   flutter: ">=3.44.0"

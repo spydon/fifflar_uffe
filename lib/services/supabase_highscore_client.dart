@@ -1,6 +1,5 @@
-import 'dart:async';
-
 import 'package:fifflar_uffe/services/highscore_client.dart';
+import 'package:fifflar_uffe/supabase_schema.g.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseHighscoreClient implements HighscoreClient {
@@ -55,7 +54,7 @@ class SupabaseHighscoreClient implements HighscoreClient {
 
   @override
   Future<RunToken> startRun() async {
-    final json = await _call('start_run');
+    final json = await _call((rpc) => rpc.startRun());
     return RunToken(id: json['run_id'] as String, seq: json['seq'] as int);
   }
 
@@ -64,16 +63,24 @@ class SupabaseHighscoreClient implements HighscoreClient {
     required String runId,
     required RunSnapshot snapshot,
   }) async {
-    final json = await _call('report_progress', {
-      'p_run_id': runId,
-      ...snapshot.toParams(),
-    });
+    final json = await _call(
+      (rpc) => rpc.reportProgress(
+        pRunId: runId,
+        pSeq: snapshot.seq,
+        pElapsedDays: snapshot.elapsedDays,
+        pTotalEarned: snapshot.totalEarned,
+        pBalance: snapshot.balance,
+        pOwned: snapshot.owned,
+      ),
+    );
     return json['seq'] as int;
   }
 
   @override
   Future<RunState> runState({required String runId}) async {
-    return RunState.fromJson(await _call('run_state', {'p_run_id': runId}));
+    return RunState.fromJson(
+      await _call((rpc) => rpc.runState(pRunId: runId)),
+    );
   }
 
   @override
@@ -82,11 +89,17 @@ class SupabaseHighscoreClient implements HighscoreClient {
     required String name,
     required RunSnapshot snapshot,
   }) async {
-    final json = await _call('submit_score', {
-      'p_run_id': runId,
-      'p_name': name,
-      ...snapshot.toParams(),
-    });
+    final json = await _call(
+      (rpc) => rpc.submitScore(
+        pRunId: runId,
+        pName: name,
+        pSeq: snapshot.seq,
+        pElapsedDays: snapshot.elapsedDays,
+        pTotalEarned: snapshot.totalEarned,
+        pBalance: snapshot.balance,
+        pOwned: snapshot.owned,
+      ),
+    );
     return SubmitResult.fromJson(json);
   }
 
@@ -95,10 +108,16 @@ class SupabaseHighscoreClient implements HighscoreClient {
     required String runId,
     required RunSnapshot snapshot,
   }) async {
-    final json = await _call('report_broken_capitalism', {
-      'p_run_id': runId,
-      ...snapshot.toParams(),
-    });
+    final json = await _call(
+      (rpc) => rpc.reportBrokenCapitalism(
+        pRunId: runId,
+        pSeq: snapshot.seq,
+        pElapsedDays: snapshot.elapsedDays,
+        pTotalEarned: snapshot.totalEarned,
+        pBalance: snapshot.balance,
+        pOwned: snapshot.owned,
+      ),
+    );
     return json['seq'] as int;
   }
 
@@ -107,18 +126,19 @@ class SupabaseHighscoreClient implements HighscoreClient {
     LeaderboardPeriod period = LeaderboardPeriod.allTime,
   }) async {
     return Leaderboard.fromJson(
-      await _call('leaderboard', {'p_period': period.code}),
+      await _call((rpc) => rpc.leaderboard(pPeriod: period.code)),
     );
   }
 
+  /// Every highscore function returns a `jsonb` envelope, which the generated
+  /// methods type as `Object?`, so the envelope is unpacked here.
   Future<Map<String, dynamic>> _call(
-    String function, [
-    Map<String, dynamic>? params,
-  ]) async {
+    Future<Object?> Function(PostgrestRpc rpc) function,
+  ) async {
     final client = await _ensureClient();
     final Object? result;
     try {
-      result = await client.rpc<dynamic>(function, params: params);
+      result = await function(client.rpc);
     } on PostgrestApiException catch (exception) {
       if (_isAuthFailure(exception)) {
         await _forgetSession(client);
@@ -140,8 +160,6 @@ class SupabaseHighscoreClient implements HighscoreClient {
         hint: exception.message,
         cause: exception,
       );
-    } on TimeoutException {
-      rethrow;
     } on Exception catch (exception) {
       throw HighscoreException(HighscoreError.network, cause: exception);
     }
